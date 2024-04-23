@@ -1,0 +1,51 @@
+{
+  "source_base_path": "/home/runner/work/Markdown2Pdf-TEST/Markdown2Pdf-TEST/Flayms/Markdown2Pdf-TEST",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "source_relative_path": "assets/demo.pdf",
+      "output": {
+        "resource": {
+          "relative_path": "assets/demo.pdf"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "assets/md2pdf.png",
+      "output": {
+        "resource": {
+          "relative_path": "assets/md2pdf.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "assets/md2pdf.svg",
+      "output": {
+        "resource": {
+          "relative_path": "assets/md2pdf.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "assets/screenshot.jpg",
+      "output": {
+        "resource": {
+          "relative_path": "assets/screenshot.jpg"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}
