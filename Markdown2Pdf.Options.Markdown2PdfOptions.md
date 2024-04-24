@@ -40,7 +40,8 @@ public string? ChromePath { get; set; }
 
 ### <a id="Markdown2Pdf_Options_Markdown2PdfOptions_CodeHighlightTheme"></a> CodeHighlightTheme
 
-The theme to use for highlighting code blocks. Default: Github.
+The theme to use for highlighting code blocks.
+<returns>Default: Github.</returns>
 
 ```csharp
 public CodeHighlightTheme CodeHighlightTheme { get; set; }
@@ -52,7 +53,7 @@ public CodeHighlightTheme CodeHighlightTheme { get; set; }
 
 ### <a id="Markdown2Pdf_Options_Markdown2PdfOptions_CustomHeadContent"></a> CustomHeadContent
 
-A <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/reference-types">string</a> containing any content valid inside a html <code>&lt;head&gt;</code> 
+A <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/reference-types">string</a> containing any content valid inside a HTML <code>&lt;head&gt;</code> 
 to apply extra scripting / styling to the document.
 
 ```csharp
@@ -78,6 +79,7 @@ public string? DocumentTitle { get; set; }
 ### <a id="Markdown2Pdf_Options_Markdown2PdfOptions_EnableAutoLanguageDetection"></a> EnableAutoLanguageDetection
 
 Auto detect the language for code blocks without specfied language.
+<returns>Default: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</returns>
 
 ```csharp
 public bool EnableAutoLanguageDetection { get; set; }
@@ -89,7 +91,7 @@ public bool EnableAutoLanguageDetection { get; set; }
 
 ### <a id="Markdown2Pdf_Options_Markdown2PdfOptions_FooterHtml"></a> FooterHtml
 
-An html string to use as the document-footer.
+An HTML string to use as the document-footer.
 
 ```csharp
 public string? FooterHtml { get; set; }
@@ -113,7 +115,7 @@ public PaperFormat Format { get; set; }
 
 ### <a id="Markdown2Pdf_Options_Markdown2PdfOptions_HeaderHtml"></a> HeaderHtml
 
-An html string to use as the document-header.
+An HTML string to use as the document-header.
 
 ```csharp
 public string? HeaderHtml { get; set; }
@@ -125,7 +127,7 @@ public string? HeaderHtml { get; set; }
 
 ### <a id="Markdown2Pdf_Options_Markdown2PdfOptions_IsLandscape"></a> IsLandscape
 
-Paper orientation. Default: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.
+Paper orientation.
 
 ```csharp
 public bool IsLandscape { get; set; }
@@ -137,7 +139,7 @@ public bool IsLandscape { get; set; }
 
 ### <a id="Markdown2Pdf_Options_Markdown2PdfOptions_KeepHtml"></a> KeepHtml
 
-Doesn't delete the html-file used for generating the PDF if set to <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>. Default: <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.
+Doesn't delete the HTML-file used for generating the PDF if set to <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a>.
 
 ```csharp
 public bool KeepHtml { get; set; }
@@ -161,7 +163,7 @@ public MarginOptions? MarginOptions { get; set; }
 
 ### <a id="Markdown2Pdf_Options_Markdown2PdfOptions_ModuleOptions"></a> ModuleOptions
 
-Options that decide from where to load additional modules. Default: Remote.
+Options that decide from where to load additional modules.
 
 ```csharp
 public ModuleOptions ModuleOptions { get; set; }

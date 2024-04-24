@@ -3,7 +3,7 @@
 Namespace: [Markdown2Pdf](Markdown2Pdf)  
 Assembly: Markdown2Pdf.dll  
 
-Use this to parse markdown to PDF.
+The main <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/class">class</a> for converting markdown to PDF.<br />
 
 ```csharp
 public class Markdown2PdfConverter
@@ -24,11 +24,25 @@ public class Markdown2PdfConverter
 [object.ReferenceEquals\(object, object\)](https://learn.microsoft.com/dotnet/api/system.object.referenceequals), 
 [object.ToString\(\)](https://learn.microsoft.com/dotnet/api/system.object.tostring)
 
+## Examples
+
+The following code example shows how to convert a file "README.md" in the current directory to PDF.
+The output will be saved as "README.pdf" in the same directory.
+<pre><code class="lang-csharp">var converter = new Markdown2PdfConverter();
+var resultPath = await converter.Convert("README.md");</code></pre>
+To further specify the conversion process, Markdown2PdfOptions can be passed to the converter.
+<pre><code class="lang-csharp">var options = new Markdown2PdfOptions {
+  HeaderUrl = "header.html",
+  FooterUrl = "footer.html",
+  DocumentTitle = "Example PDF",
+};
+var converter = new Markdown2PdfConverter(options);</code></pre>
+
 ## Constructors
 
 ### <a id="Markdown2Pdf_Markdown2PdfConverter__ctor_Markdown2Pdf_Options_Markdown2PdfOptions_"></a> Markdown2PdfConverter\(Markdown2PdfOptions?\)
 
-Instantiate a new Markdown2PdfConverter.
+Instantiates a new Markdown2PdfConverter.
 
 ```csharp
 public Markdown2PdfConverter(Markdown2PdfOptions? options = null)
@@ -44,7 +58,7 @@ Optional options to specify how to convert the markdown.
 
 ### <a id="Markdown2Pdf_Markdown2PdfConverter_ContentTemplate"></a> ContentTemplate
 
-The template used for generating the html which then gets converted into PDF.
+The template used for generating the HTML which then gets converted into PDF.
 
 ```csharp
 public string ContentTemplate { get; set; }
@@ -54,9 +68,13 @@ public string ContentTemplate { get; set; }
 
  [string](https://learn.microsoft.com/dotnet/api/system.string)
 
+#### Remarks
+
+Modify this to get more control over the HTML generation (e.g. to add your own JS-Scripts).
+
 ### <a id="Markdown2Pdf_Markdown2PdfConverter_Options"></a> Options
 
-All the options this converter uses for generating the PDF.
+Contains all options this converter uses for generating the PDF.
 
 ```csharp
 public Markdown2PdfOptions Options { get; }
@@ -66,9 +84,13 @@ public Markdown2PdfOptions Options { get; }
 
  [Markdown2PdfOptions](Markdown2Pdf.Options.Markdown2PdfOptions)
 
+#### Remarks
+
+Can be set with the constructor Markdown2PdfConverter.%23ctor(Markdown2Pdf.Options.Markdown2PdfOptions)" data-throw-if-not-resolved="false"></xref>.
+
 ### <a id="Markdown2Pdf_Markdown2PdfConverter_OutputFileName"></a> OutputFileName
 
-Pdf file name without extension.
+The PDF file name without extension.
 
 ```csharp
 public string? OutputFileName { get; }
@@ -98,7 +120,7 @@ FileInfo containing the markdown.
 
  [Task](https://learn.microsoft.com/dotnet/api/system.threading.tasks.task\-1)<[FileInfo](https://learn.microsoft.com/dotnet/api/system.io.fileinfo)\>
 
-The newly created PDF-file.
+The newly created PDF file.
 
 #### Remarks
 
@@ -128,7 +150,7 @@ FileInfo for saving the generated PDF.
 
 ### <a id="Markdown2Pdf_Markdown2PdfConverter_Convert_System_String_"></a> Convert\(string\)
 
-Converts the given markdown-file to PDF.
+Converts the given markdown file to PDF.
 
 ```csharp
 public Task<string> Convert(string markdownFilePath)
@@ -152,7 +174,7 @@ The PDF will be saved at the path specified in <code class="paramref">outputFile
 
 ### <a id="Markdown2Pdf_Markdown2PdfConverter_Convert_System_String_System_String_"></a> Convert\(string, string\)
 
-Converts the given markdown-file to PDF.
+Converts the given markdown file to PDF.
 
 ```csharp
 public Task<string> Convert(string markdownFilePath, string outputFilePath)
@@ -172,13 +194,15 @@ File path for saving the PDF to.
 
  [Task](https://learn.microsoft.com/dotnet/api/system.threading.tasks.task\-1)<[string](https://learn.microsoft.com/dotnet/api/system.string)\>
 
+Filepath to the generated pdf.
+
 #### Remarks
 
 The PDF will be saved at the path specified in <code class="paramref">outputFilePath</code>.
 
 ### <a id="Markdown2Pdf_Markdown2PdfConverter_Convert_System_Collections_Generic_IEnumerable_System_String__"></a> Convert\(IEnumerable<string\>\)
 
-Converts the given enumerable of markdown-files to PDF.
+Converts the given enumerable of markdown files to PDF.
 
 ```csharp
 public Task<string> Convert(IEnumerable<string> markdownFilePaths)
@@ -188,7 +212,7 @@ public Task<string> Convert(IEnumerable<string> markdownFilePaths)
 
 `markdownFilePaths` [IEnumerable](https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable\-1)<[string](https://learn.microsoft.com/dotnet/api/system.string)\>
 
-Enumerable with paths to the markdown files.
+Enumerable with paths of the markdown files.
 
 #### Returns
 
@@ -200,7 +224,7 @@ The PDF will be saved in the same location of the first markdown file with the n
 
 ### <a id="Markdown2Pdf_Markdown2PdfConverter_Convert_System_Collections_Generic_IEnumerable_System_String__System_String_"></a> Convert\(IEnumerable<string\>, string\)
 
-Converts the given enumerable of markdown-files to PDF.
+Converts the given enumerable of markdown files to PDF.
 
 ```csharp
 public Task<string> Convert(IEnumerable<string> markdownFilePaths, string outputFilePath)
@@ -210,7 +234,7 @@ public Task<string> Convert(IEnumerable<string> markdownFilePaths, string output
 
 `markdownFilePaths` [IEnumerable](https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable\-1)<[string](https://learn.microsoft.com/dotnet/api/system.string)\>
 
-Enumerable with paths to the markdown files.
+Enumerable with paths of the markdown files.
 
 `outputFilePath` [string](https://learn.microsoft.com/dotnet/api/system.string)
 
